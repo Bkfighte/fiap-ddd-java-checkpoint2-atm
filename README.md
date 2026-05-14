@@ -1,13 +1,42 @@
 FIAP Bank ATM - Checkpoint 2
 ============================
 
-Projeto da disciplina, refatoracao do Checkpoint 1 usando Orientacao a Objetos
-e Domain-Driven Design.
+Refatoracao do Checkpoint 1 para Orientacao a Objetos e Domain-Driven Design.
 
-Estrutura dos pacotes
----------------------
+Estrutura
+---------
 
-- model: entidades, value objects e regras de negocio
-- application: servicos e factory de contas
-- presentation: interface com o usuario (terminal)
-- infrastructure: repositorio em memoria
+- `model` - entidades, value objects e regras de negocio
+- `application` - servicos e factory
+- `presentation` - interface com o usuario (terminal)
+- `infrastructure` - repositorio em memoria
+
+Como compilar
+-------------
+
+Na raiz do projeto:
+
+```
+javac -d out src/br/fiap/bank/atm/model/*.java src/br/fiap/bank/atm/application/*.java src/br/fiap/bank/atm/infrastructure/*.java src/br/fiap/bank/atm/presentation/*.java src/br/fiap/bank/atm/Main.java
+```
+
+Como executar
+-------------
+
+```
+java -cp out br.fiap.bank.atm.Main
+```
+
+Senha de teste
+--------------
+
+A senha pre-cadastrada e `Senha@123`. Apos 3 tentativas erradas a conta e bloqueada.
+
+Funcionalidades
+---------------
+
+- Autenticacao com bloqueio apos 3 tentativas
+- Consultar saldo
+- Realizar deposito
+- Realizar saque (com pequena taxa registrada como movimentacao separada na ContaCorrente)
+- Exibir historico de movimentacoes
