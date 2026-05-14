@@ -63,6 +63,8 @@ public class Dinheiro {
     @Override
     public String toString() {
         // formata como R$ 1.234,56 (estilo brasileiro)
-        return "R$ " + String.format("%,.2f", valor).replace(",", "X").replace(".", ",").replace("X", ".");
+        String texto = String.format(java.util.Locale.US, "%,.2f", valor);
+        texto = texto.replace(",", "X").replace(".", ",").replace("X", ".");
+        return "R$ " + texto;
     }
 }
